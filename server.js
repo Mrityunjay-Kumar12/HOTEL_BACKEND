@@ -8,8 +8,13 @@ import authRoutes from "./routes/auth.js";
 const app = express();
 
 // Middleware
-app.use(cors());
-app.use(express.json()); // replace bodyParser.json()
+app.use(cors({
+  origin: "https://hotel-frontend-cyan.vercel.app",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
+
+app.use(express.json());
 
 // MongoDB connection
 const MONGO_URI = "mongodb://127.0.0.1:27017/hotelBookings";
@@ -25,17 +30,17 @@ app.use("/api/auth", authRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingRoutes);
 
+// Default route
+app.get("/", (req, res) => {
+  res.send("Backend Run Successful");
+});
 
-// Basic Error Handling Middleware
+// Error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ message: "Something went wrong!", error: err.message });
 });
 
-app.get("/", (req, res) => {
-  res.send("Backend Run Successful ");
-});
-
 // Server
 const PORT = 5000;
-app.listen(PORT, () => console.log(` Server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
