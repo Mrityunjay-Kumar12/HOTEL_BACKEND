@@ -17,8 +17,8 @@ mongoose.connect(MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
-.then(() => console.log("✅ MongoDB connected"))
-.catch((err) => console.error("❌ MongoDB connection error:", err));
+.then(() => console.log(" MongoDB connected"))
+.catch((err) => console.error(" MongoDB connection error:", err));
 
 // Routes
 app.use("/api/auth", authRoutes);
@@ -32,6 +32,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: "Something went wrong!", error: err.message });
 });
 
+app.get("/", (req, res) => {
+  res.send("Backend Run Successful ");
+});
+
 // Server
 const PORT = 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+app.listen(PORT, () => console.log(` Server running on port ${PORT}`));
